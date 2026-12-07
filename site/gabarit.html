@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>$titre_page</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$url">
+$alternates
+<meta property="og:type" content="profile">
+<meta property="og:url" content="$url">
+<meta property="og:title" content="$titre_page">
+<meta property="og:description" content="$description">
+<meta property="og:image" content="$url_racine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="$locale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${base}polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${base}style.css">
+<link rel="stylesheet" href="frise.css">
+<script src="${base}site.js"></script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+  <div class="hd">
+    <div class="id">
+      <img class="photo" src="${base}photo.jpg" alt="$nom" width="460" height="460">
+      <div>
+        <h1>$nom</h1>
+        <p class="sub">$titre</p>
+      </div>
+    </div>
+    <dl class="facts">$faits</dl>
+  </div>
+  <p class="actions">
+    <a class="btn pri" id="pdf" href="$pdf_court" data-courte="$pdf_court" data-longue="$pdf_long" download>$pdf</a>
+    <a class="btn" href="$linkedin">LinkedIn</a>
+    <a class="btn" href="$github">GitHub</a>
+    <a class="btn" href="mailto:$email">$email</a>
+    $lien_langue
+  </p>
+  <p class="imp">$contact_imprime</p>
+  <nav class="nav" aria-label="Sections">$nav</nav>
+</div>
+</header>
+
+<main>
+<section class="band" id="parcours">
+<div class="wrap">
+  <h2>$titre_frise</h2>
+  $frise
+</div>
+</section>
+
+<section class="band" id="profil">
+<div class="wrap">
+  <h2>$t_profil</h2>
+  $profil
+</div>
+</section>
+
+<section class="band" id="competences">
+<div class="wrap">
+  <h2>$t_competences</h2>
+  $competences
+</div>
+</section>
+
+<section class="band" id="experiences">
+<div class="wrap">
+  <div class="xh">
+    <h2>$t_experiences</h2>
+    <div class="bascule" role="group" aria-label="$t_experiences" hidden>
+      <button type="button" data-version="courte" aria-pressed="true">$courte</button>
+      <button type="button" data-version="longue" aria-pressed="false">$longue</button>
+    </div>
+  </div>
+$experiences
+</div>
+</section>
+
+<section class="band" id="formation">
+<div class="wrap">
+  <h2>$t_formation</h2>
+  $formation
+</div>
+</section>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+  <p>$historique <a href="$depot/commits/parcours">$historique_lien</a></p>
+  <p><a href="$depot">$sources</a>. $maj</p>
+</div>
+</footer>
+
+</body>
+</html>
